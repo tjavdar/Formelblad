@@ -361,28 +361,38 @@
     \delta_{n-1} & f_{n-1} & \wDD[f_{n-1}:f_n] \\
     \delta_{n}   & f_{n} \\
   \end{array}
-  \quad
+  \qquad
 \begin{aligned}
+  \wDD[f_i:f_i]
+  & = f_i; \\
   \wDD[f_i:f_{i+j}]
-  =
-  \begin{cases}
-    \hfill f_i\hfill , & j=0
-    \\[7pt]
-  \frac{1}{\delta_i - \delta_{i+j}}
+  & = \wDD[f_i:f_{i+j-1}]
+  + \frac{\wDD[f_{i+1}:f_{i+j}]-\wDD[f_i:f_{i+j-1}]}{\delta_i - \delta_{i+j}}
+  \\
+  & = \frac{1}{\delta_i - \delta_{i+j}}
   \begin{vmatrix}
    \delta_i     & \wDD[f_i:f_{i+j-1}] \\
-   \delta_{i+j} & \wDD[f_{i+1}:f_{i+j}],
-  \end{vmatrix},
-    & j \ge 1.
-  \end{cases}
+   \delta_{i+j} & \wDD[f_{i+1}:f_{i+j}]
+  \end{vmatrix}
+  ,\quad j\ge1.
+  \\
 \end{aligned}
 \]
 }
-Scaling scaling the \textbf{first} data vector does not change the scheme:
-$
+
+\smallskip
+Scaling properties of the wDD scheme: % the \textbf{first} data vector does not change the scheme:
+1) $
+  \wDD[\lambda\bddelta:\bdf]
+  =
   \wDD[\bddelta:\bdf]
-  =\wDD[\lambda\bddelta:\bdf]
-$ for any $\lambda\neq0$.
+$, $\lambda\neq0$ (invariant);
+\/
+2) $
+  \wDD[\bddelta:\lambda\bdf]
+  =
+  \lambda\wDD[\bddelta:\bdf]
+$ (linear).
 
 %>>>
 
@@ -442,9 +452,16 @@ $ for any $\lambda\neq0$.
     $,
     $x_0<\xi<x_n$.
 
-
 \end{itemize}
 %>>>
+
+\subsubsection*{Order of convergence $\alpha$ of a difference scheme %<<<
+  from computational data if the error $\epsilon(h)\approx Ch^\alpha$}
+  Then the regression line through the data in log scales,
+  $
+    \log\epsilon_i \approx \log C +\alpha \log h_i$, $i=1,\ldots,n$,
+  has a slope $\alpha$.
+  %>>>
 
 \subsubsection*{Differentiation as a linear map, discretization  and numerical approximation of of derivatives}% <<<
 
@@ -632,7 +649,7 @@ The  wDD-table
   \begin{array}{|c|c|}
     \hline \rule[0pt]{0pt}{12pt}
     F(h) = D_{\pm h}, \quad \text{\textbf{Gap} in powers:}~k=1
-      & F(h) = \bar D^2_{\frac h2}f, \quad \text{\textbf{Gap} in powers:}~k=2
+      & F(h) = \bar D^2_{\frac h2}, \quad \text{\textbf{Gap} in powers:}~k=2
       \\[5pt]
     \hline \rule[0pt]{0pt}{12pt}
         D_{\pm h}f(x) = f'(x)+b_1h +b_2h^2+b_3h^3+\cdots
