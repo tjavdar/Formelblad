@@ -135,11 +135,11 @@ of $(A,I_m)_{m\times(m+n)}$.
 %$}
   % \item If (P) is unbounded $\ergo$ (D) is infeasible.
   %       If (D) is unbounded $\ergo$ (P) is infeasible
-  Hence, if $\bdx^*$ is feasible in (P) and
+  If $\bdx^*$ is feasible in (P) and
            $\bdy^*$ is feasible in (D),
            then
-           $\bdx^*$ is optimal in (P),
-           $\bdy^*$ is optimal in (D),
+           (P) is optimal at $\bdx^*$ and
+           (D) is optimal at $\bdy^*$,
            and
     \[
       \boxed{
@@ -147,13 +147,13 @@ of $(A,I_m)_{m\times(m+n)}$.
           =\bdc^T\bdx^*
           =\bdy^{*T}\!A\,\bdx^*
           =\bdy^{*T}\bdb
-          =w^*,
-        \quad
-        \begin{cases}
-          \{\{\bdx,\bds_\bdx\}^*_B,\{\bdx,\bds_\bdx\}^*_N\} =\{B^{-1}\bdb\,,\bdzero_n\}, \\
-          \{\{\bdy,\bds_\bdy\}^{*\!T}_B,\{\bdy,\bds_\bdy\}^{*\!T}_N\}
-                                             =\{\bdc^T\!B^{-1}\mkern-6mu,\bdzero_m^T\}, \\
-        \end{cases}
+          =w^*
+    %   \quad
+    %   \begin{cases}
+    %     \{\{\bdx,\bds_\bdx\}^*_B,\{\bdx,\bds_\bdx\}^*_N\} =\{B^{-1}\bdb\,,\bdzero_n\}, \\
+    %     \{\{\bdy,\bds_\bdy\}^{*\!T}_B,\{\bdy,\bds_\bdy\}^{*\!T}_N\}
+    %                                        =\{\bdc^T\!B^{-1}\mkern-6mu,\bdzero_m^T\}, \\
+    %   \end{cases}
       }
       \quad(\star)
     \]
@@ -162,7 +162,7 @@ of $(A,I_m)_{m\times(m+n)}$.
 
 \medskip % Complementary slackness at opt: % <<<
 \begin{tabular}{r}
-  as well as \\
+  as well as the \\
   \textbf{complementary} \\
   \textbf{slackness} hold \\
   {at both optima:} \\
@@ -174,30 +174,29 @@ $
   \bdy^{*T}\bds_\bdx^*
   &= \bdy^{*T}(\bdb-A\bdx^*)=0
   \;\iff\; y_i^*(b_i-\sum_{j=1}^{n} a_{ij}x_j^*) = 0, \;
-   i=1,\ldots,m
+   i=1,\ldots,m,
 \\[-7pt]
   \bds_\bdy^{*T}\bdx^*
   &= (\bdy^{*T}A-\bdc^T)\bdx^*=0 \;\iff\; (\sum_{i=1}^m y_i^*a_{ij}-c_j)x_j^* = 0,
   \; j=1,\ldots, n.\cr
 \end{aligned}
 }
-\quad(\star\star)
+\quad(\dagger)
 $
 
 \vspace{1em}
-\textbf{STRONG duality}: If either (P) or (D) has a bounded optimal solution,
-so has the other and $(\star),(\star\star)$ hold.
+\fbox{\textbf{Strong duality}: If either (P) or (D) has a bounded optimum,
+so has the other, and both $(\star),(\dagger)$ hold.}
 
 %>>>
 
-\vspace{-.7em}
-\subsubsection*{Normal form of a LP:} %<<<
+\subsubsection*{Normal form of a LP. Dual correspondence between LPs in normal form:} %<<<
 \(
 \boxed{
   \begin{array}[m]{l}
    \textbf{Normal LPs have:}  \\
    \bullet~\mbox{normal decision vars:}~\bdx\ge\bdzero,\;\bdy\ge\bdzero \\
-   \bullet~\mbox{normal constraints:}~\max\!:\,\le,\,\min\!:\,\ge \\
+   \bullet~\mbox{normal constraints: max: "$\le$", min: "$\ge$"} \\
   \end{array}
 }
 \;\rightsquigarrow\;
@@ -219,16 +218,20 @@ so has the other and $(\star),(\star\star)$ hold.
    }
 \)%>>>
 
-\bigskip\textbf{One-to-one (P)rimal-to-(D)ual correspondence rules:}%<<<
+\medskip
+(Non-normal decision variables are $\le0$. Non-normal constraints are
+   "$\ge$" for max and "$\le$" for min problem.)
+
+\bigskip\textbf{Generic (P)rimal-to-(D)ual correspondence rules:}%<<<
 \begin{itemize}
   \item \textbf{Involution property}: The corresondence
       (P) $\overset{1:1}\leftrightsquigarrow$
       (D) is \textbf{one-to-one}, i.e., the Dual of (D) is (P).
   \item \fbox{Normal (P)} $\overset{1:1}\leftrightsquigarrow$ \fbox{Normal (D)}
   \item \fbox{Non-normal constraints in (P)} $\overset{1:1}\leftrightsquigarrow$
-        \fbox{Non-normal (non-positive) decision~variable in (D)}
+    \fbox{Non-normal (${}\le0$) decision~variable in (D)}
   \item \fbox{Equality ("=") constraint in (P)} $\overset{1:1}\leftrightsquigarrow$
-    \fbox{Non-restricted decision variable in (D)}
+    \fbox{Non-restricted decision variable in (D).}
 \end{itemize}%>>>
 
 % --- Excluded as of Aug 2025:
